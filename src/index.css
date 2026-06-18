@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+:root {
+  --bg-dark: #0f172a;
+  --card-dark: #1e293b;
+  --accent-primary: #6366f1;
+  --accent-hover: #4f46e5;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+/* Global Fixes */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-dark) !important;
+  color: var(--text-main) !important;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
+}
+
+/* Fix for white text on white backgrounds */
+.custom-card {
+  background: var(--card-dark) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.form-control {
+  background-color: #0f172a !important;
+  border: 1px solid #334155 !important;
+  color: white !important;
+  padding: 0.75rem 1rem !important;
+}
+
+.form-control:focus {
+  background-color: #0f172a !important;
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 0.25rem rgba(99, 102, 241, 0.25) !important;
+  color: white !important;
+}
+
+.btn-cyber {
+  background: var(--accent-primary) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.btn-cyber:hover {
+  background: var(--accent-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(99, 102, 241, 0.4);
+}
+
+.nav-blur {
+  background: rgba(15, 23, 42, 0.9) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Typing Test Styles */
+.text-display {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.char-correct {
+  color: white !important;
+  /* Instead of font-weight, use text-shadow to look bolder without changing width */
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.5); 
+}
+
+.char-error {
+  color: #ef4444 !important; /* Red color for wrong letter */
+  text-decoration: underline;
+  text-decoration-color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.2); /* optional slight red bg */
+}
+
+/* Options Bar Styles */
+.option-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.option-btn:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.option-btn.active {
+  color: var(--accent-primary) !important;
+}
+
+.cursor-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10%;
+  height: 80%;
+  border-left: 2px solid var(--accent-primary);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Dynamic App Background */
+.app-background {
+  background-color: var(--bg-dark);
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.15), transparent 25%),
+    linear-gradient(to bottom right, #0f172a, #020617);
+  background-attachment: fixed;
+  color: var(--text-main);
+  position: relative;
+  z-index: 1;
+  overflow-x: hidden;
+}
+
+/* Subtle glowing animated orbs */
+.app-background::before,
+.app-background::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+  pointer-events: none;
+  animation: float 20s infinite ease-in-out alternate;
+}
+
+.app-background::before {
+  width: 40vw;
+  height: 40vw;
+  background: rgba(99, 102, 241, 0.08); /* Primary Accent (Indigo) */
+  top: -10vw;
+  left: -10vw;
+}
+
+.app-background::after {
+  width: 35vw;
+  height: 35vw;
+  background: rgba(139, 92, 246, 0.08); /* Secondary Accent (Violet) */
+  bottom: -5vw;
+  right: -5vw;
+  animation-delay: -10s; /* Offset animation */
+}
+
+@keyframes float {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(8%, 8%) scale(1.05); }
+  100% { transform: translate(-5%, 12%) scale(0.95); }
+}
